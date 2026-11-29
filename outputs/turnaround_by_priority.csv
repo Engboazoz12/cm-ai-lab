@@ -1,0 +1,4 @@
+priority,answered_count,total_days,average_days,with_required_date,answered_on_time,on_time_share
+High,61,329,5.393443,61,15,0.245902
+Medium,120,1084,9.033333,120,64,0.533333
+Low,40,443,11.075000,40,24,0.600000
