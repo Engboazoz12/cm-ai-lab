@@ -35,3 +35,21 @@ Open the original CSV in Excel. Enter `days` in M1 and enter `=IF(I2="","",I2-B2
 python -m pip install -r requirements.txt
 python rfi_analysis.py
 ```
+
+## Project manager question: Does higher priority mean a faster response?
+
+The question helps a project manager decide which RFIs need follow-up before they affect upcoming work.
+
+**Prompt used with Codex:** “Using `rfi_log.csv`, compare calendar days to answer for closed High, Medium and Low RFIs. Exclude Void. Because each priority has a different deadline, also compare the share answered on or before each recorded required date. Save a table to `outputs/turnaround_by_priority.csv`, explain the result in `REPORT.md`, and show how to verify the High average independently in Excel.”
+
+| Priority | Closed RFIs | Average calendar days | Answered on time |
+|---|---:|---:|---:|
+| High | 61 | 5.39 | 15/61 (24.6%) |
+| Medium | 120 | 9.03 | 64/120 (53.3%) |
+| Low | 40 | 11.08 | 24/40 (60.0%) |
+
+High-priority RFIs had the shortest observed average response time and the lowest on-time share. The recorded dates provide different deadlines across priority groups, so an average response time alone would miss whether urgent requests met their deadlines. Use the on-time share and individual due dates together to guide weekly follow-up. These comparisons are descriptive and cover closed RFIs with the necessary dates. [Priority table](outputs/turnaround_by_priority.csv)
+
+**Excel cross-check.** With the `days` formula in column M, use `=AVERAGEIFS(M:M,F:F,"High",J:J,"Closed")`. The Python result is 329 calendar days across 61 closed High RFIs, or **5.39 days** to two decimals. To verify the on-time figure by hand, filter for High and Closed and count the rows where the answer date is on or before the required date.
+
+To reproduce the additional answer, run `python priority_analysis.py`.
